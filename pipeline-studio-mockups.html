@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pipeline Studio — UI Mockups</title>
+<style>
+  :root{
+    --bg:#F4F6F8; --surface:#FFFFFF; --ink:#16212E; --muted:#5F6E80; --border:#E2E8F0;
+    --primary:#0E6E62; --primary-soft:#E3F2EF; --amber:#B45309; --amber-soft:#FEF3E2;
+    --green:#16805D; --green-soft:#E5F4EE; --red:#B42318; --red-soft:#FBEAE7;
+    --blue:#1D4ED8; --blue-soft:#E8EEFC; --grey-soft:#EEF1F4;
+    --dbt:#FF694B; --glue:#7C3AED; --dbx:#E0301E;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --radius:10px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45}
+  .mockbar{background:#16212E;color:#D8E0EA;padding:10px 20px;font-size:12.5px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:50}
+  .mockbar strong{color:#fff;font-size:13px;letter-spacing:.3px}
+  .mockbar .mtab{background:#243246;border:1px solid #34465E;color:#C5D2E0;border-radius:999px;padding:4px 12px;cursor:pointer;font-size:12px}
+  .mockbar .mtab.active{background:var(--primary);border-color:var(--primary);color:#fff}
+  .app{display:flex;min-height:calc(100vh - 41px)}
+  /* Sidebar */
+  .side{width:228px;background:#0F1B26;color:#AEBDCB;padding:18px 12px;flex-shrink:0;display:flex;flex-direction:column;gap:4px}
+  .logo{display:flex;align-items:center;gap:9px;padding:4px 10px 18px}
+  .logo .mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#13A089,#0E6E62);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:13px}
+  .logo .name{color:#fff;font-weight:700;font-size:15px;letter-spacing:.2px}
+  .logo .env{font-size:10px;color:#7FE0CF;letter-spacing:1px}
+  .nav-label{font-size:10.5px;letter-spacing:1.4px;color:#5C7187;padding:14px 10px 6px;text-transform:uppercase}
+  .nitem{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:13.5px}
+  .nitem:hover{background:#1A2A3A}
+  .nitem.active{background:#1E3344;color:#fff;font-weight:600;box-shadow:inset 3px 0 0 #13A089}
+  .nitem .ico{width:18px;text-align:center;opacity:.85}
+  .side .foot{margin-top:auto;border-top:1px solid #22354A;padding:12px 10px 4px;font-size:12px;color:#7B8FA3}
+  /* Topbar */
+  .main{flex:1;min-width:0}
+  .top{background:var(--surface);border-bottom:1px solid var(--border);padding:10px 24px;display:flex;align-items:center;gap:14px}
+  .search{flex:1;max-width:420px;background:var(--grey-soft);border:1px solid var(--border);border-radius:8px;padding:7px 12px;color:var(--muted);font-size:13px}
+  .envsel{border:1px solid var(--border);border-radius:8px;padding:6px 12px;font-size:12.5px;font-weight:600;background:#fff}
+  .envsel .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:7px}
+  .avatar{width:32px;height:32px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px}
+  .who{font-size:12px;color:var(--muted);text-align:right;line-height:1.25}
+  .who b{display:block;color:var(--ink);font-size:12.5px}
+  /* Layout primitives */
+  .page{padding:24px;max-width:1280px}
+  .ph{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+  .ph h1{font-size:20px;font-weight:700;letter-spacing:-.2px}
+  .ph p{color:var(--muted);font-size:13px;margin-top:3px}
+  .btn{border:none;border-radius:8px;padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer}
+  .btn.pri{background:var(--primary);color:#fff}
+  .btn.sec{background:#fff;color:var(--ink);border:1px solid var(--border)}
+  .btn.ghost{background:transparent;color:var(--primary)}
+  .btn.danger{background:#fff;color:var(--red);border:1px solid #EDD2CD}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+  .grid{display:grid;gap:14px}
+  .chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:600;letter-spacing:.2px}
+  .chip .d{width:7px;height:7px;border-radius:50%}
+  .c-run{background:var(--blue-soft);color:var(--blue)} .c-run .d{background:var(--blue)}
+  .c-ok{background:var(--green-soft);color:var(--green)} .c-ok .d{background:var(--green)}
+  .c-fail{background:var(--red-soft);color:var(--red)} .c-fail .d{background:var(--red)}
+  .c-wait{background:var(--amber-soft);color:var(--amber)} .c-wait .d{background:var(--amber)}
+  .c-draft{background:var(--grey-soft);color:var(--muted)} .c-draft .d{background:var(--muted)}
+  .tool{display:inline-flex;align-items:center;gap:6px;border-radius:6px;padding:3px 9px;font-size:11px;font-weight:700;letter-spacing:.3px;color:#fff}
+  .t-dbt{background:var(--dbt)} .t-glue{background:var(--glue)} .t-dbx{background:var(--dbx)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--border)}
+  td{padding:11px 12px;border-bottom:1px solid #EEF2F6;vertical-align:middle}
+  tr:last-child td{border-bottom:none}
+  .mono{font-family:var(--mono);font-size:12px}
+  .screen{display:none} .screen.on{display:block}
+  /* Dashboard */
+  .kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+  .kpi .lab{font-size:11.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .kpi .val{font-size:28px;font-weight:800;letter-spacing:-.6px;margin:6px 0 2px}
+  .kpi .sub{font-size:12px;color:var(--muted)}
+  .kpi .sub.up{color:var(--green)} .kpi .sub.down{color:var(--red)}
+  .kpi.alert{border-left:3px solid var(--red)}
+  .twocol{grid-template-columns:1.5fr 1fr}
+  .barrow{display:flex;align-items:center;gap:10px;margin:10px 0}
+  .barrow .bl{width:130px;font-size:12.5px;display:flex;align-items:center;gap:8px}
+  .barrow .track{flex:1;height:10px;background:var(--grey-soft);border-radius:6px;overflow:hidden}
+  .barrow .fill{height:100%;border-radius:6px}
+  .barrow .num{width:34px;text-align:right;font-weight:700;font-size:12.5px}
+  .feed{list-style:none}
+  .feed li{display:flex;gap:11px;padding:10px 0;border-bottom:1px solid #EEF2F6;font-size:13px}
+  .feed li:last-child{border:none}
+  .feed .t{color:var(--muted);font-size:11.5px;white-space:nowrap;width:62px;font-family:var(--mono)}
+  .feed .pip{width:8px;height:8px;border-radius:50%;margin-top:5px;flex-shrink:0}
+  .sechead{font-size:13px;font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+  .sechead a{font-size:12px;color:var(--primary);text-decoration:none;font-weight:600;cursor:pointer}
+  .statline{display:flex;height:12px;border-radius:7px;overflow:hidden;margin:12px 0 8px}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+  .legend span b{color:var(--ink)}
+  .legend .sq{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+</style>
+</head>
+<body>
+
+<div class="mockbar">
+  <strong>Pipeline Studio — UI mockups</strong>
+  <span style="opacity:.7">Click a tab or sidebar item to switch screens:</span>
+  <button class="mtab active" data-s="dash">1 · Dashboard</button>
+  <button class="mtab" data-s="list">2 · Pipelines</button>
+  <button class="mtab" data-s="create">3 · Create wizard</button>
+  <button class="mtab" data-s="detail">4 · Build detail</button>
+  <button class="mtab" data-s="history">5 · Runs &amp; sessions</button>
+  <button class="mtab" data-s="admin">6 · Admin &amp; access</button>
+</div>
+
+<div class="app">
+  <aside class="side">
+    <div class="logo">
+      <div class="mark">PS</div>
+      <div><div class="name">Pipeline Studio</div><div class="env">DATA ENGINEERING</div></div>
+    </div>
+    <div class="nav-label">Workspace</div>
+    <div class="nitem active" data-s="dash"><span class="ico">▦</span> Dashboard</div>
+    <div class="nitem" data-s="list"><span class="ico">⛓</span> Pipelines</div>
+    <div class="nitem" data-s="create"><span class="ico">＋</span> Create pipeline</div>
+    <div class="nitem" data-s="history"><span class="ico">⟳</span> Runs &amp; history</div>
+    <div class="nav-label">Manage</div>
+    <div class="nitem" data-s="admin"><span class="ico">⚙</span> Admin &amp; access</div>
+    <div class="nitem"><span class="ico">✓</span> Approvals <span style="margin-left:auto;background:#B45309;color:#fff;border-radius:999px;font-size:10.5px;padding:1px 7px;font-weight:700">3</span></div>
+    <div class="foot">Team: Retail Data Platform<br>Region: eu-west-2</div>
+  </aside>
+
+  <div class="main">
+    <div class="top">
+      <input class="search" value="" placeholder="Search pipelines, runs, datasets…  ( / )">
+      <div class="envsel"><span class="dot"></span>Environment: UAT ▾</div>
+      <div class="who"><b>Arun S.</b>Developer · Retail squad</div>
+      <div class="avatar">AS</div>
+    </div>
+
+    <!-- ============ SCREEN 1 · DASHBOARD ============ -->
+    <section class="screen on" id="s-dash">
+      <div class="page">
+        <div class="ph">
+          <div><h1>Dashboard</h1><p>Team-wide view of pipeline health, builds in flight, and guardrail activity.</p></div>
+          <div><button class="btn sec">Last 30 days ▾</button> <button class="btn pri">+ New pipeline</button></div>
+        </div>
+
+        <div class="grid kpis" style="margin-bottom:14px">
+          <div class="card kpi"><div class="lab">Total pipelines</div><div class="val">142</div><div class="sub up">▲ 12 this month</div></div>
+          <div class="card kpi"><div class="lab">Building / running now</div><div class="val">8</div><div class="sub">3 awaiting review</div></div>
+          <div class="card kpi alert"><div class="lab">Failed (24h)</div><div class="val">3</div><div class="sub down">2 unacknowledged</div></div>
+          <div class="card kpi"><div class="lab">Run success · 30d</div><div class="val">96.4%</div><div class="sub up">▲ 1.1 pts vs prior</div></div>
+          <div class="card kpi"><div class="lab">Avg. build time</div><div class="val">4m 12s</div><div class="sub">request → ready for review</div></div>
+          <div class="card kpi"><div class="lab">Guardrail blocks · 7d</div><div class="val">7</div><div class="sub">5 policy · 2 data quality</div></div>
+        </div>
+
+        <div class="grid twocol">
+          <div class="card">
+            <div class="sechead">Pipelines by tool <a>View all →</a></div>
+            <div class="barrow"><div class="bl"><span class="tool t-dbt">DBT</span></div><div class="track"><div class="fill" style="width:41%;background:var(--dbt)"></div></div><div class="num">58</div></div>
+            <div class="barrow"><div class="bl"><span class="tool t-dbx">DATABRICKS</span></div><div class="track"><div class="fill" style="width:30%;background:var(--dbx)"></div></div><div class="num">43</div></div>
+            <div class="barrow"><div class="bl"><span class="tool t-glue">AWS GLUE</span></div><div class="track"><div class="fill" style="width:29%;background:var(--glue)"></div></div><div class="num">41</div></div>
+
+            <div class="sechead" style="margin-top:20px">Current status mix</div>
+            <div class="statline">
+              <div style="width:62%;background:var(--green)"></div>
+              <div style="width:14%;background:var(--blue)"></div>
+              <div style="width:12%;background:var(--amber)"></div>
+              <div style="width:5%;background:var(--red)"></div>
+              <div style="width:7%;background:#C2CCD6"></div>
+            </div>
+            <div class="legend">
+              <span><i class="sq" style="background:var(--green)"></i><b>88</b> Healthy</span>
+              <span><i class="sq" style="background:var(--blue)"></i><b>20</b> Running</span>
+              <span><i class="sq" style="background:var(--amber)"></i><b>17</b> Needs review</span>
+              <span><i class="sq" style="background:var(--red)"></i><b>7</b> Failed</span>
+              <span><i class="sq" style="background:#C2CCD6"></i><b>10</b> Draft</span>
+            </div>
+
+            <div class="sechead" style="margin-top:20px">Recent failures <a>Triage →</a></div>
+            <table>
+              <tr><td><b>glue_orders_cdc_merge</b><br><span class="mono" style="color:var(--muted)">run #4187 · 02:14 BST</span></td><td><span class="tool t-glue">GLUE</span></td><td><span class="chip c-fail"><i class="d"></i>Schema drift</span></td><td><button class="btn ghost">Re-run with fix ▸</button></td></tr>
+              <tr><td><b>dbx_clickstream_silver</b><br><span class="mono" style="color:var(--muted)">run #4181 · 23:40 BST</span></td><td><span class="tool t-dbx">DBX</span></td><td><span class="chip c-fail"><i class="d"></i>DQ check failed</span></td><td><button class="btn ghost">View report ▸</button></td></tr>
+            </table>
+          </div>
+
+          <div class="card">
+            <div class="sechead">Activity <a>Audit log →</a></div>
+            <ul class="feed">
+              <li><span class="t">09:42</span><span class="pip" style="background:var(--blue)"></span><span><b>Priya N.</b> started a build for <b>dbt_customer_360</b> — currently in <i>Validating</i></span></li>
+              <li><span class="t">09:31</span><span class="pip" style="background:var(--green)"></span><span><b>dbx_sales_gold</b> deployed to UAT after review by <b>Marcus T.</b></span></li>
+              <li><span class="t">09:18</span><span class="pip" style="background:var(--amber)"></span><span>Guardrail held <b>glue_pii_export</b>: unmasked PII column detected in target mapping</span></li>
+              <li><span class="t">08:55</span><span class="pip" style="background:var(--green)"></span><span><b>Arun S.</b> created pipeline <b>dbt_finance_recon</b> from template <i>Daily snapshot</i></span></li>
+              <li><span class="t">08:30</span><span class="pip" style="background:var(--red)"></span><span><b>glue_orders_cdc_merge</b> failed at <i>Testing</i> — schema drift on <span class="mono">orders.discount_pct</span></span></li>
+              <li><span class="t">07:58</span><span class="pip" style="background:#94A3B8"></span><span><b>Admin</b> granted <b>Reviewer</b> role to <b>Sofia L.</b> (Retail squad)</span></li>
+            </ul>
+            <div class="sechead" style="margin-top:14px">Awaiting your review</div>
+            <table>
+              <tr><td><b>dbt_customer_360</b><br><span style="color:var(--muted);font-size:12px">12 models · 96 tests passed</span></td><td><span class="chip c-wait"><i class="d"></i>Review</span></td></tr>
+              <tr><td><b>dbx_returns_silver</b><br><span style="color:var(--muted);font-size:12px">1 warning: late-arriving keys</span></td><td><span class="chip c-wait"><i class="d"></i>Review</span></td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SCREEN 2 · PIPELINES LIST ============ -->
+    <section class="screen" id="s-list">
+      <div class="page">
+        <div class="ph">
+          <div><h1>Pipelines</h1><p>Every pipeline owned by your squads, with live status and last-run outcome.</p></div>
+          <div><button class="btn sec">Export CSV</button> <button class="btn pri">+ New pipeline</button></div>
+        </div>
+        <div class="card" style="padding:12px 14px;margin-bottom:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <span class="btn sec" style="padding:6px 12px">Tool: All ▾</span>
+          <span class="btn sec" style="padding:6px 12px">Status: All ▾</span>
+          <span class="btn sec" style="padding:6px 12px">Owner: Anyone ▾</span>
+          <span class="btn sec" style="padding:6px 12px">Env: UAT ▾</span>
+          <span class="btn sec" style="padding:6px 12px">Tag: ▾</span>
+          <span style="margin-left:auto;color:var(--muted);font-size:12.5px">142 pipelines · sorted by last run ▾</span>
+        </div>
+        <div class="card" style="padding:0">
+          <table>
+            <tr><th>Pipeline</th><th>Tool</th><th>Owner</th><th>Schedule</th><th>Last run</th><th>Status</th><th>Success 30d</th><th></th></tr>
+            <tr>
+              <td><b>dbt_customer_360</b><br><span class="mono" style="color:var(--muted)">marts/customer · v14</span></td>
+              <td><span class="tool t-dbt">DBT</span></td><td>Priya N.</td><td class="mono">0 6 * * *</td>
+              <td>9 min ago · 3m 41s</td><td><span class="chip c-run"><i class="d"></i>Validating</span></td>
+              <td><span class="mono">98.7%</span></td><td><button class="btn ghost">Open ▸</button></td>
+            </tr>
+            <tr>
+              <td><b>glue_orders_cdc_merge</b><br><span class="mono" style="color:var(--muted)">ingest/orders · v8</span></td>
+              <td><span class="tool t-glue">GLUE</span></td><td>Arun S.</td><td class="mono">hourly</td>
+              <td>2h ago · 6m 02s</td><td><span class="chip c-fail"><i class="d"></i>Failed</span></td>
+              <td><span class="mono">91.2%</span></td><td><button class="btn ghost">Open ▸</button></td>
+            </tr>
+            <tr>
+              <td><b>dbx_sales_gold</b><br><span class="mono" style="color:var(--muted)">gold/sales · v21</span></td>
+              <td><span class="tool t-dbx">DBX</span></td><td>Marcus T.</td><td class="mono">0 */4 * * *</td>
+              <td>38 min ago · 11m 20s</td><td><span class="chip c-ok"><i class="d"></i>Healthy</span></td>
+              <td><span class="mono">99.1%</span></td><td><button class="btn ghost">Open ▸</button></td>
+            </tr>
+            <tr>
+              <td><b>dbx_returns_silver</b><br><span class="mono" style="color:var(--muted)">silver/returns · v3</span></td>
+              <td><span class="tool t-dbx">DBX</span></td><td>Sofia L.</td><td class="mono">daily 05:30</td>
+              <td>4h ago · 8m 47s</td><td><span class="chip c-wait"><i class="d"></i>Needs review</span></td>
+              <td><span class="mono">97.5%</span></td><td><button class="btn ghost">Open ▸</button></td>
+            </tr>
+            <tr>
+              <td><b>dbt_finance_recon</b><br><span class="mono" style="color:var(--muted)">marts/finance · v1</span></td>
+              <td><span class="tool t-dbt">DBT</span></td><td>Arun S.</td><td class="mono">manual</td>
+              <td>—</td><td><span class="chip c-draft"><i class="d"></i>Draft</span></td>
+              <td><span class="mono">—</span></td><td><button class="btn ghost">Resume ▸</button></td>
+            </tr>
+            <tr>
+              <td><b>glue_pii_export</b><br><span class="mono" style="color:var(--muted)">share/partner · v2</span></td>
+              <td><span class="tool t-glue">GLUE</span></td><td>Dev K.</td><td class="mono">weekly Mon</td>
+              <td>51 min ago · held</td><td><span class="chip c-wait"><i class="d"></i>Guardrail hold</span></td>
+              <td><span class="mono">94.0%</span></td><td><button class="btn ghost">Open ▸</button></td>
+            </tr>
+          </table>
+        </div>
+        <p style="color:var(--muted);font-size:12px;margin-top:10px">Showing 1–6 of 142 · <a style="color:var(--primary)">Next page ▸</a></p>
+      </div>
+    </section>
+
+    <!-- ============ SCREEN 3 · CREATE WIZARD ============ -->
+    <section class="screen" id="s-create">
+      <div class="page" style="max-width:980px">
+        <div class="ph">
+          <div><h1>Create pipeline</h1><p>Describe what you need. The platform plans, generates, validates and tests it under your team's guardrails.</p></div>
+          <button class="btn sec">Save as draft</button>
+        </div>
+
+        <!-- Stepper -->
+        <div style="display:flex;gap:0;margin-bottom:20px;align-items:center">
+          <div style="display:flex;align-items:center;gap:8px"><span style="width:26px;height:26px;border-radius:50%;background:var(--primary);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12px">✓</span><b style="font-size:13px">Choose tool</b></div>
+          <div style="flex:1;height:2px;background:var(--primary);margin:0 12px"></div>
+          <div style="display:flex;align-items:center;gap:8px"><span style="width:26px;height:26px;border-radius:50%;background:var(--primary);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12px">2</span><b style="font-size:13px">Define requirement</b></div>
+          <div style="flex:1;height:2px;background:var(--border);margin:0 12px"></div>
+          <div style="display:flex;align-items:center;gap:8px;color:var(--muted)"><span style="width:26px;height:26px;border-radius:50%;background:var(--grey-soft);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12px">3</span><span style="font-size:13px">Sources &amp; targets</span></div>
+          <div style="flex:1;height:2px;background:var(--border);margin:0 12px"></div>
+          <div style="display:flex;align-items:center;gap:8px;color:var(--muted)"><span style="width:26px;height:26px;border-radius:50%;background:var(--grey-soft);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12px">4</span><span style="font-size:13px">Guardrails &amp; review</span></div>
+        </div>
+
+        <div class="grid" style="grid-template-columns:1fr 1fr 1fr;margin-bottom:16px">
+          <div class="card" style="border:2px solid var(--dbt);position:relative">
+            <span style="position:absolute;top:10px;right:12px;color:var(--dbt);font-weight:800">✓</span>
+            <span class="tool t-dbt">DBT</span>
+            <h3 style="font-size:15px;margin:10px 0 4px">SQL transformations</h3>
+            <p style="color:var(--muted);font-size:12.5px">Models, tests &amp; docs on the warehouse. Best for marts, metrics and incremental SQL.</p>
+            <p style="font-size:11.5px;color:var(--muted);margin-top:8px">Targets: Snowflake · Redshift</p>
+          </div>
+          <div class="card">
+            <span class="tool t-glue">AWS GLUE · PYSPARK</span>
+            <h3 style="font-size:15px;margin:10px 0 4px">Serverless ingestion &amp; ETL</h3>
+            <p style="color:var(--muted);font-size:12.5px">S3 / JDBC ingestion, CDC merges, catalog updates. Best for raw → bronze movement.</p>
+            <p style="font-size:11.5px;color:var(--muted);margin-top:8px">Targets: S3 · Glue Catalog</p>
+          </div>
+          <div class="card">
+            <span class="tool t-dbx">DATABRICKS · PYSPARK</span>
+            <h3 style="font-size:15px;margin:10px 0 4px">Lakehouse processing</h3>
+            <p style="color:var(--muted);font-size:12.5px">Delta Live Tables, streaming, heavy transforms. Best for silver/gold at scale.</p>
+            <p style="font-size:11.5px;color:var(--muted);margin-top:8px">Targets: Unity Catalog · Delta</p>
+          </div>
+        </div>
+
+        <div class="grid" style="grid-template-columns:1.6fr 1fr">
+          <div class="card">
+            <div class="sechead">Describe the pipeline in plain English</div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:12px;font-size:13.5px;min-height:120px;background:#FBFCFD">
+              Build a daily customer 360 mart joining <span class="mono" style="background:var(--grey-soft);border-radius:4px;padding:1px 5px">raw.crm.customers</span>, <span class="mono" style="background:var(--grey-soft);border-radius:4px;padding:1px 5px">raw.web.sessions</span> and <span class="mono" style="background:var(--grey-soft);border-radius:4px;padding:1px 5px">raw.orders.transactions</span>. Deduplicate on customer_id, derive lifetime value and 90-day churn flag, exclude test accounts, and mask email before publishing.<span style="border-left:2px solid var(--primary);margin-left:1px"></span>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+              <span class="chip c-draft">+ Attach mapping sheet</span>
+              <span class="chip c-draft">+ Reference existing pipeline</span>
+              <span class="chip c-draft">+ Add sample data</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-top:16px">
+              <button class="btn sec">◂ Back</button>
+              <button class="btn pri">Continue to sources ▸</button>
+            </div>
+          </div>
+          <div class="card" style="background:#F4FBF9;border-color:#CBE7DF">
+            <div class="sechead" style="color:var(--primary)">What happens when you submit</div>
+            <ol style="padding-left:18px;font-size:12.5px;color:#33514B;display:grid;gap:8px">
+              <li><b>Plan</b> — your requirement is turned into a build plan you approve first.</li>
+              <li><b>Generate</b> — pipeline code is produced to your team's standards.</li>
+              <li><b>Validate</b> — naming, security and cost guardrails are enforced automatically.</li>
+              <li><b>Test</b> — runs against sample data with data-quality checks.</li>
+              <li><b>Review &amp; deploy</b> — a reviewer signs off before anything ships.</li>
+            </ol>
+            <p style="font-size:11.5px;color:#5B7A72;margin-top:12px;border-top:1px solid #CBE7DF;padding-top:10px">You'll see progress and results at every stage. Nothing deploys without review.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SCREEN 4 · BUILD DETAIL ============ -->
+    <section class="screen" id="s-detail">
+      <div class="page">
+        <div class="ph">
+          <div>
+            <p style="font-size:12px;color:var(--muted)">Pipelines / marts/customer /</p>
+            <h1 style="display:flex;align-items:center;gap:10px">dbt_customer_360 <span class="tool t-dbt">DBT</span> <span class="chip c-run"><i class="d"></i>Build in progress</span></h1>
+            <p>Build #214 · started 09:42 by Priya N. · environment UAT · <span class="mono">req-7f3a</span></p>
+          </div>
+          <div><button class="btn danger">Cancel build</button> <button class="btn sec">Pipeline settings</button></div>
+        </div>
+
+        <!-- Stage rail -->
+        <div class="card" style="margin-bottom:14px">
+          <div style="display:flex;align-items:center">
+            <div style="flex:1;text-align:center"><div style="width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700">✓</div><div style="font-size:12px;font-weight:700;margin-top:6px">Plan</div><div style="font-size:11px;color:var(--muted)">22s · approved</div></div>
+            <div style="flex:1;height:3px;background:var(--green);border-radius:2px"></div>
+            <div style="flex:1;text-align:center"><div style="width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700">✓</div><div style="font-size:12px;font-weight:700;margin-top:6px">Generate</div><div style="font-size:11px;color:var(--muted)">1m 48s · 12 models</div></div>
+            <div style="flex:1;height:3px;background:var(--green);border-radius:2px"></div>
+            <div style="flex:1;text-align:center"><div style="width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;box-shadow:0 0 0 5px var(--blue-soft)">▶</div><div style="font-size:12px;font-weight:700;margin-top:6px;color:var(--blue)">Validate</div><div style="font-size:11px;color:var(--muted)">running · 14/19 checks</div></div>
+            <div style="flex:1;height:3px;background:var(--border);border-radius:2px"></div>
+            <div style="flex:1;text-align:center;color:var(--muted)"><div style="width:30px;height:30px;border-radius:50%;background:var(--grey-soft);display:inline-flex;align-items:center;justify-content:center;font-weight:700">4</div><div style="font-size:12px;margin-top:6px">Test</div><div style="font-size:11px">queued</div></div>
+            <div style="flex:1;height:3px;background:var(--border);border-radius:2px"></div>
+            <div style="flex:1;text-align:center;color:var(--muted)"><div style="width:30px;height:30px;border-radius:50%;background:var(--grey-soft);display:inline-flex;align-items:center;justify-content:center;font-weight:700">5</div><div style="font-size:12px;margin-top:6px">Review</div><div style="font-size:11px">reviewer: Marcus T.</div></div>
+            <div style="flex:1;height:3px;background:var(--border);border-radius:2px"></div>
+            <div style="flex:1;text-align:center;color:var(--muted)"><div style="width:30px;height:30px;border-radius:50%;background:var(--grey-soft);display:inline-flex;align-items:center;justify-content:center;font-weight:700">6</div><div style="font-size:12px;margin-top:6px">Deploy</div><div style="font-size:11px">UAT</div></div>
+          </div>
+        </div>
+
+        <div class="grid twocol">
+          <div class="card">
+            <div class="sechead">Build timeline <a>Follow live ●</a></div>
+            <ul class="feed">
+              <li><span class="t">09:46</span><span class="pip" style="background:var(--blue)"></span><span><b>Validating</b> — naming conventions ✓ · column lineage ✓ · checking PII tagging on 4 columns…</span></li>
+              <li><span class="t">09:45</span><span class="pip" style="background:var(--amber)"></span><span><b>Warning</b> — <span class="mono">stg_web_sessions</span> scans 90 days; suggest incremental window of 7 days. <a style="color:var(--primary);font-weight:600">Apply suggestion</a></span></li>
+              <li><span class="t">09:44</span><span class="pip" style="background:var(--green)"></span><span><b>Generated</b> 12 models, 96 tests, docs for marts/customer — to team standards v3</span></li>
+              <li><span class="t">09:43</span><span class="pip" style="background:var(--green)"></span><span><b>Plan approved</b> by Priya N. — 3 staging models, 2 intermediate, 1 mart; email masked via policy <span class="mono">mask_pii_v2</span></span></li>
+              <li><span class="t">09:42</span><span class="pip" style="background:#94A3B8"></span><span><b>Request received</b> — parsed sources: crm.customers, web.sessions, orders.transactions</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="card" style="margin-bottom:14px">
+              <div class="sechead">Outputs (so far)</div>
+              <table>
+                <tr><td>📄 <b>Build plan</b><br><span style="font-size:11.5px;color:var(--muted)">approved 09:43</span></td><td style="text-align:right"><button class="btn ghost">View</button></td></tr>
+                <tr><td>🗂 <b>Model lineage diagram</b><br><span style="font-size:11.5px;color:var(--muted)">12 models · 3 layers</span></td><td style="text-align:right"><button class="btn ghost">View</button></td></tr>
+                <tr><td>📦 <b>Generated project</b><br><span style="font-size:11.5px;color:var(--muted)">read-only · v214</span></td><td style="text-align:right"><button class="btn ghost">Browse</button></td></tr>
+                <tr><td>✅ <b>Test &amp; DQ report</b><br><span style="font-size:11.5px;color:var(--muted)">available after Test stage</span></td><td style="text-align:right;color:var(--muted)">—</td></tr>
+              </table>
+            </div>
+            <div class="card" style="border-left:3px solid var(--amber)">
+              <div class="sechead">Guardrails applied</div>
+              <ul style="list-style:none;font-size:12.5px;display:grid;gap:7px">
+                <li>🛡 PII policy — <span class="mono">email</span> masked before publish</li>
+                <li>🛡 Naming standard v3 — enforced</li>
+                <li>🛡 Cost guard — full-refresh capped at 30 days</li>
+                <li>🛡 Approved sources only — 3/3 sources allow-listed</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SCREEN 5 · RUNS, SESSIONS & AUDIT ============ -->
+    <section class="screen" id="s-history">
+      <div class="page">
+        <div class="ph">
+          <div><h1>Runs &amp; history</h1><p>Every run, every working session, every action — searchable and exportable.</p></div>
+          <button class="btn sec">Export audit log</button>
+        </div>
+        <div style="display:flex;gap:6px;margin-bottom:14px">
+          <span class="btn pri" style="padding:7px 14px">Run history</span>
+          <span class="btn sec" style="padding:7px 14px">My sessions</span>
+          <span class="btn sec" style="padding:7px 14px">Audit log</span>
+        </div>
+        <div class="card" style="padding:0;margin-bottom:18px">
+          <table>
+            <tr><th>Run</th><th>Pipeline</th><th>Trigger</th><th>Started</th><th>Duration</th><th>Rows out</th><th>Status</th><th></th></tr>
+            <tr><td class="mono">#4192</td><td><b>dbt_customer_360</b> <span class="tool t-dbt">DBT</span></td><td>Schedule</td><td>09:42 today</td><td class="mono">running</td><td class="mono">—</td><td><span class="chip c-run"><i class="d"></i>Validating</span></td><td><button class="btn ghost">Open ▸</button></td></tr>
+            <tr><td class="mono">#4191</td><td><b>dbx_sales_gold</b> <span class="tool t-dbx">DBX</span></td><td>Schedule</td><td>09:04 today</td><td class="mono">11m 20s</td><td class="mono">2.4M</td><td><span class="chip c-ok"><i class="d"></i>Success</span></td><td><button class="btn ghost">Open ▸</button></td></tr>
+            <tr><td class="mono">#4187</td><td><b>glue_orders_cdc_merge</b> <span class="tool t-glue">GLUE</span></td><td>Schedule</td><td>02:14 today</td><td class="mono">6m 02s</td><td class="mono">—</td><td><span class="chip c-fail"><i class="d"></i>Failed · Test</span></td><td><button class="btn ghost">Open ▸</button></td></tr>
+            <tr><td class="mono">#4186</td><td><b>dbx_returns_silver</b> <span class="tool t-dbx">DBX</span></td><td>Manual · Sofia L.</td><td>yesterday 22:51</td><td class="mono">8m 47s</td><td class="mono">310K</td><td><span class="chip c-wait"><i class="d"></i>Needs review</span></td><td><button class="btn ghost">Open ▸</button></td></tr>
+          </table>
+        </div>
+
+        <div class="grid twocol">
+          <div class="card">
+            <div class="sechead">My sessions (resumable)</div>
+            <table>
+              <tr><th>Session</th><th>Context</th><th>Last active</th><th></th></tr>
+              <tr><td class="mono">ses-9c21</td><td><b>dbt_finance_recon</b> — draft, step 3 of 4</td><td>34 min ago</td><td><button class="btn pri" style="padding:5px 12px">Resume</button></td></tr>
+              <tr><td class="mono">ses-8b07</td><td><b>glue_orders_cdc_merge</b> — failure triage, 6 messages</td><td>2h ago</td><td><button class="btn sec" style="padding:5px 12px">Resume</button></td></tr>
+              <tr><td class="mono">ses-77f0</td><td><b>dbx_clickstream_silver</b> — change request (add region col)</td><td>yesterday</td><td><button class="btn sec" style="padding:5px 12px">Resume</button></td></tr>
+            </table>
+            <p style="font-size:11.5px;color:var(--muted);margin-top:10px">Sessions auto-expire after 14 days of inactivity. History is retained in the audit log.</p>
+          </div>
+          <div class="card">
+            <div class="sechead">Audit log (sample)</div>
+            <ul class="feed">
+              <li><span class="t">09:43</span><span class="pip" style="background:var(--green)"></span><span><span class="mono">priya.n</span> APPROVED_PLAN <b>dbt_customer_360</b> build #214</span></li>
+              <li><span class="t">09:18</span><span class="pip" style="background:var(--amber)"></span><span><span class="mono">system</span> GUARDRAIL_HOLD <b>glue_pii_export</b> · rule PII-04</span></li>
+              <li><span class="t">08:55</span><span class="pip" style="background:#94A3B8"></span><span><span class="mono">arun.s</span> CREATE_PIPELINE <b>dbt_finance_recon</b> · template daily_snapshot</span></li>
+              <li><span class="t">07:58</span><span class="pip" style="background:#94A3B8"></span><span><span class="mono">admin</span> ROLE_GRANT reviewer → <span class="mono">sofia.l</span></span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SCREEN 6 · ADMIN & ACCESS ============ -->
+    <section class="screen" id="s-admin">
+      <div class="page">
+        <div class="ph">
+          <div><h1>Admin &amp; access</h1><p>Roles, members, environment permissions and platform policies.</p></div>
+          <button class="btn pri">+ Invite member</button>
+        </div>
+
+        <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:16px">
+          <div class="card"><b style="font-size:14px">👁 Viewer</b><p style="font-size:12px;color:var(--muted);margin-top:6px">See pipelines, runs &amp; dashboards. No create or run.</p><p style="font-size:11.5px;margin-top:8px;color:var(--muted)">4 members</p></div>
+          <div class="card" style="border-color:#BFD9D3"><b style="font-size:14px">🛠 Developer</b><p style="font-size:12px;color:var(--muted);margin-top:6px">Create &amp; edit pipelines, run builds in Dev/UAT, resume own sessions.</p><p style="font-size:11.5px;margin-top:8px;color:var(--muted)">11 members</p></div>
+          <div class="card"><b style="font-size:14px">✓ Reviewer</b><p style="font-size:12px;color:var(--muted);margin-top:6px">Everything in Developer + approve builds &amp; override warnings (logged).</p><p style="font-size:11.5px;margin-top:8px;color:var(--muted)">3 members</p></div>
+          <div class="card"><b style="font-size:14px">⚙ Admin</b><p style="font-size:12px;color:var(--muted);margin-top:6px">Manage members, guardrail policies, prod deploys &amp; audit exports.</p><p style="font-size:11.5px;margin-top:8px;color:var(--muted)">2 members</p></div>
+        </div>
+
+        <div class="grid twocol">
+          <div class="card" style="padding:0">
+            <div style="padding:14px 16px;border-bottom:1px solid var(--border)" class="sechead">Members — Retail Data Platform</div>
+            <table>
+              <tr><th>Member</th><th>Role</th><th>Tools</th><th>Envs</th><th>Last active</th></tr>
+              <tr><td><b>Priya N.</b><br><span style="font-size:11.5px;color:var(--muted)">priya.n@corp · SSO</span></td><td><span class="chip c-ok">Developer ▾</span></td><td><span class="tool t-dbt">DBT</span></td><td class="mono">dev · uat</td><td>now</td></tr>
+              <tr><td><b>Arun S.</b><br><span style="font-size:11.5px;color:var(--muted)">arun.s@corp · SSO</span></td><td><span class="chip c-ok">Developer ▾</span></td><td><span class="tool t-dbt">DBT</span> <span class="tool t-glue">GLUE</span></td><td class="mono">dev · uat</td><td>5 min</td></tr>
+              <tr><td><b>Marcus T.</b><br><span style="font-size:11.5px;color:var(--muted)">marcus.t@corp · SSO</span></td><td><span class="chip c-wait">Reviewer ▾</span></td><td><span class="tool t-dbt">DBT</span> <span class="tool t-dbx">DBX</span></td><td class="mono">dev · uat · prod</td><td>22 min</td></tr>
+              <tr><td><b>Sofia L.</b><br><span style="font-size:11.5px;color:var(--muted)">sofia.l@corp · SSO</span></td><td><span class="chip c-wait">Reviewer ▾</span></td><td><span class="tool t-dbx">DBX</span></td><td class="mono">dev · uat</td><td>1h</td></tr>
+            </table>
+          </div>
+          <div>
+            <div class="card" style="margin-bottom:14px">
+              <div class="sechead">Session &amp; platform policies</div>
+              <table>
+                <tr><td>Sign-in</td><td style="text-align:right"><b>SSO (OIDC) + MFA</b></td></tr>
+                <tr><td>Session timeout</td><td style="text-align:right"><b>8h idle / 24h max</b></td></tr>
+                <tr><td>Concurrent builds per user</td><td style="text-align:right"><b>3</b></td></tr>
+                <tr><td>Session retention</td><td style="text-align:right"><b>14 days</b></td></tr>
+                <tr><td>Audit retention</td><td style="text-align:right"><b>2 years</b></td></tr>
+                <tr><td>Prod deploys</td><td style="text-align:right"><b>Reviewer approval required</b></td></tr>
+              </table>
+            </div>
+            <div class="card" style="border-left:3px solid var(--primary)">
+              <div class="sechead">Guardrail policy packs</div>
+              <ul style="list-style:none;font-size:12.5px;display:grid;gap:7px">
+                <li>🛡 <b>PII &amp; masking</b> — v2 · enabled on all tools</li>
+                <li>🛡 <b>Naming &amp; structure standards</b> — v3 · enforced</li>
+                <li>🛡 <b>Cost controls</b> — cluster/DPU caps per env</li>
+                <li>🛡 <b>Source allow-list</b> — 84 approved datasets</li>
+              </ul>
+              <button class="btn sec" style="margin-top:10px">Edit policies (Admin)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<script>
+  const show = id => {
+    document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === 's-' + id));
+    document.querySelectorAll('.mtab').forEach(b => b.classList.toggle('active', b.dataset.s === id));
+    document.querySelectorAll('.nitem[data-s]').forEach(n => n.classList.toggle('active', n.dataset.s === id));
+    window.scrollTo(0, 0);
+  };
+  document.querySelectorAll('[data-s]').forEach(el => el.addEventListener('click', () => show(el.dataset.s)));
+</script>
+</body>
+</html>
